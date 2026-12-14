@@ -1,0 +1,424 @@
+{
+  "batch": "batch2",
+  "jobs": [
+    {
+      "label": "a3-b2-p3-a-clean-edge",
+      "track": "p3",
+      "kind": "lm",
+      "tags": [
+        "a3",
+        "batch2",
+        "p3",
+        "p3a",
+        "edge-of-stability",
+        "clean-edge"
+      ],
+      "memberships": [
+        {
+          "assignment": "a3",
+          "batch": "batch2",
+          "problem": "3",
+          "subpart": "a",
+          "family": "edge_of_stability",
+          "config_role": "clean-edge"
+        }
+      ]
+    },
+    {
+      "label": "a3-b2-p3-a-eta-half",
+      "track": "p3",
+      "kind": "lm",
+      "tags": [
+        "a3",
+        "batch2",
+        "p3",
+        "p3a",
+        "edge-of-stability",
+        "eta-half"
+      ],
+      "memberships": [
+        {
+          "assignment": "a3",
+          "batch": "batch2",
+          "problem": "3",
+          "subpart": "a",
+          "family": "edge_of_stability",
+          "config_role": "eta-half"
+        }
+      ]
+    },
+    {
+      "label": "a3-b2-p3-a-eta-double",
+      "track": "p3",
+      "kind": "lm",
+      "tags": [
+        "a3",
+        "batch2",
+        "p3",
+        "p3a",
+        "edge-of-stability",
+        "eta-double"
+      ],
+      "memberships": [
+        {
+          "assignment": "a3",
+          "batch": "batch2",
+          "problem": "3",
+          "subpart": "a",
+          "family": "edge_of_stability",
+          "config_role": "eta-double"
+        }
+      ]
+    },
+    {
+      "label": "a3-b2-p3-b-adamw-base",
+      "track": "p3",
+      "kind": "lm",
+      "tags": [
+        "a3",
+        "batch2",
+        "p3",
+        "p3b",
+        "edge-of-stability",
+        "adamw-base"
+      ],
+      "memberships": [
+        {
+          "assignment": "a3",
+          "batch": "batch2",
+          "problem": "3",
+          "subpart": "b",
+          "family": "edge_of_stability",
+          "config_role": "adamw-base"
+        }
+      ]
+    },
+    {
+      "label": "a3-b2-p3-c-full-lr-0.005",
+      "track": "p3",
+      "kind": "lm",
+      "tags": [
+        "a3",
+        "batch2",
+        "p3",
+        "p3c",
+        "edge-of-stability",
+        "full-lr-0.005"
+      ],
+      "memberships": [
+        {
+          "assignment": "a3",
+          "batch": "batch2",
+          "problem": "3",
+          "subpart": "c",
+          "family": "edge_of_stability",
+          "config_role": "full-lr-0.005"
+        }
+      ]
+    },
+    {
+      "label": "a3-b2-p3-c-full-lr-0.02",
+      "track": "p3",
+      "kind": "lm",
+      "tags": [
+        "a3",
+        "batch2",
+        "p3",
+        "p3c",
+        "edge-of-stability",
+        "full-lr-0.02"
+      ],
+      "memberships": [
+        {
+          "assignment": "a3",
+          "batch": "batch2",
+          "problem": "3",
+          "subpart": "c",
+          "family": "edge_of_stability",
+          "config_role": "full-lr-0.02"
+        }
+      ]
+    },
+    {
+      "label": "a3-b2-p3-c-full-n-16",
+      "track": "p3",
+      "kind": "lm",
+      "tags": [
+        "a3",
+        "batch2",
+        "p3",
+        "p3c",
+        "edge-of-stability",
+        "full-n-16"
+      ],
+      "memberships": [
+        {
+          "assignment": "a3",
+          "batch": "batch2",
+          "problem": "3",
+          "subpart": "c",
+          "family": "edge_of_stability",
+          "config_role": "full-n-16"
+        }
+      ]
+    },
+    {
+      "label": "a3-b2-p3-c-full-n-64",
+      "track": "p3",
+      "kind": "lm",
+      "tags": [
+        "a3",
+        "batch2",
+        "p3",
+        "p3c",
+        "edge-of-stability",
+        "full-n-64"
+      ],
+      "memberships": [
+        {
+          "assignment": "a3",
+          "batch": "batch2",
+          "problem": "3",
+          "subpart": "c",
+          "family": "edge_of_stability",
+          "config_role": "full-n-64"
+        }
+      ]
+    },
+    {
+      "label": "a3-b2-p3-c-mb-bs16-lr0.0015",
+      "track": "p3",
+      "kind": "lm",
+      "tags": [
+        "a3",
+        "batch2",
+        "p3",
+        "p3c",
+        "edge-of-stability",
+        "mb-bs16-lr0.0015"
+      ],
+      "memberships": [
+        {
+          "assignment": "a3",
+          "batch": "batch2",
+          "problem": "3",
+          "subpart": "c",
+          "family": "edge_of_stability",
+          "config_role": "mb-bs16-lr0.0015"
+        }
+      ]
+    },
+    {
+      "label": "a3-b2-p3-c-mb-bs16-lr0.003",
+      "track": "p3",
+      "kind": "lm",
+      "tags": [
+        "a3",
+        "batch2",
+        "p3",
+        "p3c",
+        "edge-of-stability",
+        "mb-bs16-lr0.003"
+      ],
+      "memberships": [
+        {
+          "assignment": "a3",
+          "batch": "batch2",
+          "problem": "3",
+          "subpart": "c",
+          "family": "edge_of_stability",
+          "config_role": "mb-bs16-lr0.003"
+        }
+      ]
+    },
+    {
+      "label": "a3-b2-p3-c-mb-bs16-lr0.006",
+      "track": "p3",
+      "kind": "lm",
+      "tags": [
+        "a3",
+        "batch2",
+        "p3",
+        "p3c",
+        "edge-of-stability",
+        "mb-bs16-lr0.006"
+      ],
+      "memberships": [
+        {
+          "assignment": "a3",
+          "batch": "batch2",
+          "problem": "3",
+          "subpart": "c",
+          "family": "edge_of_stability",
+          "config_role": "mb-bs16-lr0.006"
+        }
+      ]
+    },
+    {
+      "label": "a3-b2-p3-c-mb-bs64-lr0.0015",
+      "track": "p3",
+      "kind": "lm",
+      "tags": [
+        "a3",
+        "batch2",
+        "p3",
+        "p3c",
+        "edge-of-stability",
+        "mb-bs64-lr0.0015"
+      ],
+      "memberships": [
+        {
+          "assignment": "a3",
+          "batch": "batch2",
+          "problem": "3",
+          "subpart": "c",
+          "family": "edge_of_stability",
+          "config_role": "mb-bs64-lr0.0015"
+        }
+      ]
+    },
+    {
+      "label": "a3-b2-p3-c-mb-bs64-lr0.006",
+      "track": "p3",
+      "kind": "lm",
+      "tags": [
+        "a3",
+        "batch2",
+        "p3",
+        "p3c",
+        "edge-of-stability",
+        "mb-bs64-lr0.006"
+      ],
+      "memberships": [
+        {
+          "assignment": "a3",
+          "batch": "batch2",
+          "problem": "3",
+          "subpart": "c",
+          "family": "edge_of_stability",
+          "config_role": "mb-bs64-lr0.006"
+        }
+      ]
+    },
+    {
+      "label": "a3-b2-p3-c-mb-bs256-lr0.0015",
+      "track": "p3",
+      "kind": "lm",
+      "tags": [
+        "a3",
+        "batch2",
+        "p3",
+        "p3c",
+        "edge-of-stability",
+        "mb-bs256-lr0.0015"
+      ],
+      "memberships": [
+        {
+          "assignment": "a3",
+          "batch": "batch2",
+          "problem": "3",
+          "subpart": "c",
+          "family": "edge_of_stability",
+          "config_role": "mb-bs256-lr0.0015"
+        }
+      ]
+    },
+    {
+      "label": "a3-b2-p3-c-mb-bs256-lr0.003",
+      "track": "p3",
+      "kind": "lm",
+      "tags": [
+        "a3",
+        "batch2",
+        "p3",
+        "p3c",
+        "edge-of-stability",
+        "mb-bs256-lr0.003"
+      ],
+      "memberships": [
+        {
+          "assignment": "a3",
+          "batch": "batch2",
+          "problem": "3",
+          "subpart": "c",
+          "family": "edge_of_stability",
+          "config_role": "mb-bs256-lr0.003"
+        }
+      ]
+    },
+    {
+      "label": "a3-b2-p3-c-mb-bs256-lr0.006",
+      "track": "p3",
+      "kind": "lm",
+      "tags": [
+        "a3",
+        "batch2",
+        "p3",
+        "p3c",
+        "edge-of-stability",
+        "mb-bs256-lr0.006"
+      ],
+      "memberships": [
+        {
+          "assignment": "a3",
+          "batch": "batch2",
+          "problem": "3",
+          "subpart": "c",
+          "family": "edge_of_stability",
+          "config_role": "mb-bs256-lr0.006"
+        }
+      ]
+    },
+    {
+      "label": "a3-b2-p3-c-mb-beta1-0.0",
+      "track": "p3",
+      "kind": "lm",
+      "tags": [
+        "a3",
+        "batch2",
+        "p3",
+        "p3c",
+        "edge-of-stability",
+        "mb-beta1-0.0"
+      ],
+      "memberships": [
+        {
+          "assignment": "a3",
+          "batch": "batch2",
+          "problem": "3",
+          "subpart": "c",
+          "family": "edge_of_stability",
+          "config_role": "mb-beta1-0.0"
+        }
+      ]
+    },
+    {
+      "label": "a3-b2-p3-c-mb-beta1-0.5",
+      "track": "p3",
+      "kind": "lm",
+      "tags": [
+        "a3",
+        "batch2",
+        "p3",
+        "p3c",
+        "edge-of-stability",
+        "mb-beta1-0.5"
+      ],
+      "memberships": [
+        {
+          "assignment": "a3",
+          "batch": "batch2",
+          "problem": "3",
+          "subpart": "c",
+          "family": "edge_of_stability",
+          "config_role": "mb-beta1-0.5"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "P2 and P3 are independent; launch both when GPU budget allows.",
+    "P3 contains 18 unique preregistered runs across required a/b and exploratory c.",
+    "Counterfactuals stay out of this required manifest (Batch 3 gated)."
+  ]
+}

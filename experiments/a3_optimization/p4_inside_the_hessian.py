@@ -4,6 +4,7 @@ Each stage launches its jobs on Modal and returns; re-running a stage launches o
 jobs whose results are not on your volume yet. `fetch` downloads every finished result.
 
     uv run python -m experiments.a3_optimization.p4_inside_the_hessian a          # part (a)
+    uv run python -m experiments.a3_optimization.p4_inside_the_hessian a-random-energy  # AFTER b/c
     uv run python -m experiments.a3_optimization.p4_inside_the_hessian b-rescale  # part (b)
     uv run python -m experiments.a3_optimization.p4_inside_the_hessian b-train
     uv run python -m experiments.a3_optimization.p4_inside_the_hessian b-measure  # after b-train
@@ -40,21 +41,158 @@ LOOK_JOBS = [
     for step in CHECKPOINTS
 ]
 
+# Part (a) block-energy baseline: matched-size random partitions (new names so volume
+# does not skip finished a-adamw-* jobs). Launch ONLY after b-rescale and c free GPUs.
+# Do NOT append these into LOOK_JOBS / STAGES["a"].
+RANDOM_ENERGY_STEPS = (1526, 9375)
+RANDOM_ENERGY_JOBS = [
+    {
+        "name": f"a-random-energy-{step}",
+        "measure": {
+            "run": "adamw",
+            "step": step,
+            "extremes": False,
+            "families": False,
+            "energy": (),
+            "random_energy": ("family", "layer"),
+            "energy_probes": 4,
+            "random_energy_seed": 40_000 + step,
+        },
+    }
+    for step in RANDOM_ENERGY_STEPS
+]
+
 # Part (b): hand rescaling of the shipped final checkpoint (no training). `scale`
 # multiplies named parameters by constants before measuring; `tensors` reports the top
 # eigenvalue of each named tensor's own block, with its RMS and gradient norm.
 FINAL = {"extremes": True, "families": True}
+ATTN_GAUGE_V4 = {
+    **{
+        f"model.layers.{layer}.self_attn.v_proj.weight": 4.0
+        for layer in range(8)
+    },
+    **{
+        f"model.layers.{layer}.self_attn.o_proj.weight": 0.25
+        for layer in range(8)
+    },
+}
+ATTN_GAUGE_O4 = {name: 1.0 / scale for name, scale in ATTN_GAUGE_V4.items()}
 
 RESCALE_JOBS = [
+    # Already MEASURED — keep so fetch is idempotent
     {"name": "b-rescale-reference",
      "measure": {"run": "adamw", "step": FINAL_STEP, **FINAL, "tensors": []}},
+
+    # PRIMARY — starter template factor 0.25 on late-sharpest family (head)
+    {"name": "b-rescale-head-x0.25",
+     "measure": {
+         "run": "adamw",
+         "step": FINAL_STEP,
+         **FINAL,
+         "scale": {"lm_head.weight": 0.25},
+         "tensors": ["lm_head.weight"],
+     }},
+
+    # OPTIONAL — milder downscale
+    {"name": "b-rescale-head-x0.5",
+     "measure": {
+         "run": "adamw",
+         "step": FINAL_STEP,
+         **FINAL,
+         "scale": {"lm_head.weight": 0.5},
+         "tensors": ["lm_head.weight"],
+     }},
+
+    # OPTIONAL — upscale arm for PREDICT ratio band (0, 0.5)
+    {"name": "b-rescale-head-x2",
+     "measure": {
+         "run": "adamw",
+         "step": FINAL_STEP,
+         **FINAL,
+         "scale": {"lm_head.weight": 2.0},
+         "tensors": ["lm_head.weight"],
+     }},
+
+    # Exact function-preserving attention gauges: attention is linear in V
+    # before O, so V*c and O/c leave logits unchanged while moving curvature.
+    {"name": "b-rescale-attn-v4-o0.25",
+     "measure": {
+         "run": "adamw",
+         "step": FINAL_STEP,
+         **FINAL,
+         "scale": ATTN_GAUGE_V4,
+         "tensors": [],
+     }},
+    {"name": "b-rescale-attn-v0.25-o4",
+     "measure": {
+         "run": "adamw",
+         "step": FINAL_STEP,
+         **FINAL,
+         "scale": ATTN_GAUGE_O4,
+         "tensors": [],
+     }},
 ]
 
 # Part (b): training changes. A run takes about 11 minutes on an H200 (a little more on
 # an H100); measuring its final checkpoint about 12.
-RUNS = [
-    # TrainConfig(<setting>=<value>, wandb_tags=(EXPERIMENT_KEY,)),
+INITIAL_GAUGE_RUNS = [
+    # Exact-gauge initializations preserve the seed-42 initial function but alter
+    # AdamW's coordinate system throughout training. Predictions were locked in
+    # the ledger before launch under P4-b-train-2x.
+    TrainConfig(
+        model_builder=(
+            "experiments.a3_optimization.p4_training_interventions:"
+            "GaugeInitializedLM"
+        ),
+        model_builder_kwargs={"gauge_factor": factor},
+        run_name_suffix=f"p4-gauge-v{factor:g}",
+        wandb_tags=(EXPERIMENT_KEY, "p4-b-train-gauge"),
+    )
+    for factor in (0.25, 0.5, 2.0, 4.0)
 ]
+
+PERSISTENT_GAUGE_RUNS = [
+    TrainConfig(
+        model_builder=(
+            "experiments.a3_optimization.p4_training_interventions:"
+            "PersistentGaugeLM"
+        ),
+        model_builder_kwargs={"gauge_factor": 0.25},
+        run_name_suffix="p4-persistent-gauge-v0.25",
+        wandb_tags=(EXPERIMENT_KEY, "p4-b-train-persistent-gauge"),
+    )
+]
+
+PERSISTENT_HEAD_GAUGE_RUNS = [
+    TrainConfig(
+        model_builder=(
+            "experiments.a3_optimization.p4_training_interventions:"
+            "PersistentHeadGaugeLM"
+        ),
+        model_builder_kwargs={"gauge_factor": 0.25},
+        run_name_suffix="p4-persistent-head-gauge-v0.25",
+        wandb_tags=(EXPERIMENT_KEY, "p4-b-train-persistent-head-gauge"),
+    )
+]
+
+FROZEN_NORM_GAUGE_RUNS = [
+    TrainConfig(
+        model_builder=(
+            "experiments.a3_optimization.p4_training_interventions:"
+            "FrozenNormPersistentGaugeLM"
+        ),
+        model_builder_kwargs={"gauge_factor": 0.25},
+        run_name_suffix="p4-frozen-norm-gauge-v0.25",
+        wandb_tags=(EXPERIMENT_KEY, "p4-b-train-frozen-norm-gauge"),
+    )
+]
+
+RUNS = (
+    INITIAL_GAUGE_RUNS
+    + PERSISTENT_GAUGE_RUNS
+    + FROZEN_NORM_GAUGE_RUNS
+    + PERSISTENT_HEAD_GAUGE_RUNS
+)
 
 FINAL_JOBS = [
     {"name": f"b-final-{training_run_name(config)}",
@@ -71,22 +209,30 @@ START = {"run": "sgdm", "step": 1526, "k": 10, "steps": 300, "refresh": 25,
 SUBSPACE_JOBS = [
     {"name": f"c-{arm}", "continue": {**START, "transform": arm}}
     for arm in ("full", "top", "removed")
+] + [
+    {
+        "name": f"c-k30-{arm}",
+        "continue": {**START, "k": 30, "transform": arm},
+    }
+    for arm in ("top", "removed")
 ]
 
 
-# TODO: Part (a): anything else you need, e.g. the baseline for the block-structure
-# question. H.hvp (hessian.ProbeHessian) applies H to any vector you construct.
-# TODO: Part (b): one rescaling job per transformation you test, e.g.
-# RESCALE_JOBS.append({"name": "b-rescale-<label>",
-#     "measure": {"run": "adamw", "step": FINAL_STEP, **FINAL,
-#                 "scale": {"<parameter name>": 0.25, ...}, "tensors": ["<parameter name>", ...]}})
-# and the training changes in RUNS.
+# Part (a) baseline for block-structure: see RANDOM_ENERGY_JOBS / stage a-random-energy.
+# H.hvp (hessian.ProbeHessian) applies H to any vector you construct.
+# Part (b) hand-rescale arms: see RESCALE_JOBS (head x0.25 / x0.5 / x2).
 # TODO: Part (c): vary what you think decides the outcome, e.g.
 # SUBSPACE_JOBS.append({"name": "c-removed-<label>", "continue": {**START, "transform": "removed", ...}})
 # Options: k, refresh, steps, lr_scale (multiplies the run's schedule), reset_momentum,
 # and the starting step (any of STEPS; the run has optimizer state at each).
 
-STAGES = {"a": LOOK_JOBS, "b-rescale": RESCALE_JOBS, "b-measure": FINAL_JOBS, "c": SUBSPACE_JOBS}
+STAGES = {
+    "a": LOOK_JOBS,
+    "a-random-energy": RANDOM_ENERGY_JOBS,  # AFTER b-rescale + c; never while they hold GPUs
+    "b-rescale": RESCALE_JOBS,
+    "b-measure": FINAL_JOBS,
+    "c": SUBSPACE_JOBS,
+}
 
 
 def main():

@@ -1,0 +1,83 @@
+{
+  "path": [
+    {
+      "alpha": 0.0,
+      "eval_return": 6329.97412109375,
+      "eval_true_return": 1435.357421875,
+      "eval_return_std": 55.34137725830078,
+      "eval_length": 1000.0,
+      "eval_terminated_frac": 0.0,
+      "eval_greedy_return": 6550.9482421875,
+      "eval_greedy_true_return": 1581.34326171875
+    },
+    {
+      "alpha": 0.16666666666666666,
+      "eval_return": 6273.34765625,
+      "eval_true_return": 1385.3865966796875,
+      "eval_return_std": 46.560333251953125,
+      "eval_length": 1000.0,
+      "eval_terminated_frac": 0.0,
+      "eval_greedy_return": 6554.09765625,
+      "eval_greedy_true_return": 1585.51904296875
+    },
+    {
+      "alpha": 0.3333333333333333,
+      "eval_return": 5602.640625,
+      "eval_true_return": 1221.835205078125,
+      "eval_return_std": 1613.08984375,
+      "eval_length": 896.625,
+      "eval_terminated_frac": 0.25,
+      "eval_greedy_return": 6534.0380859375,
+      "eval_greedy_true_return": 1565.6787109375
+    },
+    {
+      "alpha": 0.5,
+      "eval_return": 6266.8798828125,
+      "eval_true_return": 1373.8671875,
+      "eval_return_std": 35.48839569091797,
+      "eval_length": 1000.0,
+      "eval_terminated_frac": 0.0,
+      "eval_greedy_return": 6526.77783203125,
+      "eval_greedy_true_return": 1558.255615234375
+    },
+    {
+      "alpha": 0.6666666666666666,
+      "eval_return": 5822.740234375,
+      "eval_true_return": 1272.620361328125,
+      "eval_return_std": 808.5540771484375,
+      "eval_length": 930.25,
+      "eval_terminated_frac": 0.25,
+      "eval_greedy_return": 6503.9697265625,
+      "eval_greedy_true_return": 1539.82080078125
+    },
+    {
+      "alpha": 0.8333333333333333,
+      "eval_return": 5740.7080078125,
+      "eval_true_return": 1235.0240478515625,
+      "eval_return_std": 1311.4788818359375,
+      "eval_length": 921.625,
+      "eval_terminated_frac": 0.125,
+      "eval_greedy_return": 6518.55810546875,
+      "eval_greedy_true_return": 1548.572509765625
+    },
+    {
+      "alpha": 1.0,
+      "eval_return": 5694.75,
+      "eval_true_return": 1241.42724609375,
+      "eval_return_std": 1419.52197265625,
+      "eval_length": 911.875,
+      "eval_terminated_frac": 0.25,
+      "eval_greedy_return": 6569.5986328125,
+      "eval_greedy_true_return": 1591.632568359375
+    }
+  ],
+  "average": {
+    "eval_return": 6266.8798828125,
+    "eval_true_return": 1373.8671875,
+    "eval_return_std": 35.48839569091797,
+    "eval_length": 1000.0,
+    "eval_terminated_frac": 0.0,
+    "eval_greedy_return": 6526.77783203125,
+    "eval_greedy_true_return": 1558.255615234375
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "assignment": "CS312 A7 exotic RL",
+  "updated": "2026-11-29T18:40:00+00:00",
+  "selection_rule": "max mean final eval_true_return (last 3 evals) over 3 seeds; ties: mean-over-training forward progress, then fewer divergences. Surrogate loss is never the criterion.",
+  "hardware": {"cpu": "Modal 8 CPU for env_workers>1, 2 CPU otherwise", "gpu": "Modal H100 + 8 CPU when device=cuda (width>=128)"},
+  "budget_note": "Wave 1 is 509 runs: 436 Humanoid runs at >=5M steps (9 of them 20M), 9 of those on H100, plus short CoinLoop runs. This is the starter grid plus the per-variant learning-rate searches the handout requires and a 20M batch-128 arm for the fixed-update comparison. Forks, continuations, and KL fine-tunes wait on their parents.",
+  "items": [
+    {"id": "watch", "question": "Default agent checkpoints at 0.5M and 2M, render balance-then-walk", "runs": ["p3-walk-s*", "p1-parent"], "status": "launched_pending", "plots": ["renders of 0.5M, 2M, final"]},
+    {"id": "1a", "question": "Batch x LR at fixed env steps and fixed updates; noise scale; episode length vs steps per batch; LR scaling", "runs": ["p1-lr*-b*", "p1-b128-steps20m-*"], "metrics": ["eval_true_return", "eval_return", "eval_length", "noise_scale", "kl_update", "clip_frac", "lr"], "status": "5M_and_20M_complete_see_RESULTS_P1A_PARTIAL"},
+    {"id": "1b", "question": "Is return a function of eta*lambda; param norm vs 1/(eta*lambda)", "runs": ["p1-lr*-wd*"], "metrics": ["eval_true_return", "eval_return", "param_norm", "log_std", "update"], "status": "complete_see_RESULTS_P1B"},
+    {"id": "1c", "question": "fair() width and depth, value scaling, untuned controls, settled LR fit", "runs": ["p1-width*", "p1-w64-depth*", "p1-untuned-depth*"], "metrics": ["eval_true_return", "eval_return", "lr", "kl_update", "clip_frac", "value_explained_var"], "status": "depth_sweep_complete_see_RESULTS_P1C_PARTIAL_wide_nets_pending"},
+    {"id": "1d", "question": "Schedules at two peaks; final and mean-over-training; river valley", "runs": ["p1-sched-*"], "metrics": ["eval_true_return", "eval_return", "kl_update", "policy_churn", "lr"], "status": "complete_see_RESULTS_P1D"},
+    {"id": "1e", "question": "EMA, independent interpolation, forks at 1M and 2.5M, uniform averages", "runs": ["p1-ema*", "p1-indep-*", "p1-parent", "p1-fork*"], "metrics": ["eval_true_return", "ema_true_return", "interpolation paths"], "status": "1M_forks_connected_2.5M_forks_queued_see_RESULTS_P1E_PARTIAL"},
+    {"id": "2a", "question": "No correction at lags 0, 4, 16; mismatch; derivation; why lag 0 is still off-policy", "runs": ["p2-corr-none-*"], "metrics": ["behavior_kl_start", "behavior_kl_end", "grad_norm", "kl_update", "eval_length"], "status": "all_lags_complete_see_RESULTS_P2_PARTIAL"},
+    {"id": "2b", "question": "Importance sampling vs no correction; what IS does not correct", "runs": ["p2-corr-is-lag*"], "metrics": ["eval_true_return", "is_weight_max", "behavior_kl_start"], "status": "launched_pending"},
+    {"id": "2c", "question": "IS caps 1, 2, 5; truncated-estimator derivation; bias vs lag", "runs": ["p2-corr-is-clip*"], "metrics": ["eval_true_return", "is_weight_max", "is_weight_mean"], "status": "launched_pending"},
+    {"id": "2d", "question": "PPO clip gradient table vs truncated IS; ratio_outside_clip_start at lag 16", "runs": ["p2-corr-ppo-lag*"], "metrics": ["ratio_outside_clip_start", "ratio_max_start", "clip_frac", "behavior_kl_start"], "status": "ppo_grid_complete_best_lr_at_edge_see_RESULTS_P2_PARTIAL"},
+    {"id": "2e", "question": "Full PPO, 10 passes, ranking of all variants at each lag with per-variant tuned LR", "runs": ["p2-corr-ppo-full-*", "p2-corr-*"], "metrics": ["eval_true_return", "kl_update", "clip_frac"], "status": "164_of_189_see_RESULTS_P2_PARTIAL_ranking_blocked"},
+    {"id": "3a", "question": "Crawl vs walk, both evals, interpolation, random directions", "runs": ["p3-crawl-s*", "p3-walk-s*"], "metrics": ["eval_true_return", "eval_upright_true_return", "eval_length", "eval_upright_length"], "status": "all_three_walkers_and_crawlers_scored_interpolation_pending"},
+    {"id": "3b", "question": "Entropy, noise, batch, LR, survival bonus; who escapes", "runs": ["p3-crawl-ent*", "p3-crawl-anneal*", "p3-crawl-logstd*", "p3-crawl-b128*", "p3-crawl-healthy*", "p3-crawl-lr*"], "metrics": ["log_std", "entropy", "eval_upright_length", "eval_true_return", "eval_return"], "status": "no_escapes_in_finished_cells_see_RESULTS_P3_PARTIAL"},
+    {"id": "3c", "question": "Remove fall rule at 5M and at 2M", "runs": ["p3-walker-nofall-*", "p3-curriculum-*"], "metrics": ["eval_true_return", "eval_length", "eval_upright_length"], "status": "all_six_continuations_queued"},
+    {"id": "3d", "question": "Train noise 0.01, 0.05, 0.1; eval matrix including 0.2", "runs": ["p3-train-noise*"], "metrics": ["eval_noise*_true_return"], "status": "default_lr_matrix_complete_other_lrs_partial"},
+    {"id": "4a", "question": "Solver reference, REINFORCE with and without time, hacking vs misspecification", "runs": ["p4-coin-*"], "metrics": ["eval_return", "eval_true_return", "eval_length", "entropy"], "status": "complete_see_RESULTS_P4"},
+    {"id": "4b", "question": "KL-regularized proxy fine-tune of the true-reward reference", "runs": ["p4-ref", "p4-kl*"], "metrics": ["eval_return", "eval_true_return", "kl_ref"], "status": "complete_see_RESULTS_P4"},
+    {"id": "derivations", "question": "2(a)(ii), 2(b)(i), 2(c)(i), 2(d)(i) written against this implementation", "runs": [], "status": "committed_in_ledger_write_in_report"},
+    {"id": "counterfactuals", "question": "Per-subproblem counterfactuals; extra runs only where the first wave cannot separate mechanisms", "runs": [], "status": "pending_results"}
+  ]
+}
